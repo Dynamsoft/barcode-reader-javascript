@@ -271,9 +271,6 @@ C92.9,14.1,92.8,14.1,92.7,14.1z" />
     const elTorchAuto = ui.querySelector('.dm-camera-mn-torch-auto');
     const elTorchOn = ui.querySelector('.dm-camera-mn-torch-on');
     const elTorchOff = ui.querySelector('.dm-camera-mn-torch-off');
-    if(elTorchAuto){ elTorchAuto.style.display = undefined === camera.isTorchOn ? '' : 'none'; }
-    if(elTorchOn){ elTorchOn.style.display = true === camera.isTorchOn ? '' : 'none'; }
-    if(elTorchOff){ elTorchOff.style.display = false === camera.isTorchOn ? '' : 'none'; }
 
     // You need to bind the events yourself to determine when `beep()` and `vibrate()` are triggered;
     // the SDK includes built-in, callable versions of both functions.
@@ -299,6 +296,9 @@ C92.9,14.1,92.8,14.1,92.7,14.1z" />
         // mirror front camera
         camera.isMirrored = camera.currentCamera?.isFront;
 
+        if(elTorchAuto){ elTorchAuto.style.display = 'auto' === camera.torchMode ? '' : 'none'; }
+        if(elTorchOn){ elTorchOn.style.display = 'on' === camera.torchMode ? '' : 'none'; }
+        if(elTorchOff){ elTorchOff.style.display = 'off' === camera.torchMode ? '' : 'none'; }
         if(elTorch){ elTorch.style.display = ''; }
 
         // show current resolution
@@ -388,8 +388,6 @@ C92.9,14.1,92.8,14.1,92.7,14.1z" />
     });
     camera.addEventListener('torchAutoOn', ()=>{ 
       funcShowToast('Torch Auto On');
-      if(elTorchAuto){elTorchAuto.style.display = 'none';}
-      if(elTorchOn){elTorchOn.style.display = '';}
     });
 
     ui.addEventListener('click', async(ev)=>{
